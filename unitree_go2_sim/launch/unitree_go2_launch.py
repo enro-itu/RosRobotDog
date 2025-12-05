@@ -268,6 +268,22 @@ def generate_launch_description():
             )
         ]
     )
+    
+    controller_spawner_position = TimerAction(                      #YENİ
+        period=20.0,
+        actions=[
+            Node(
+                package="controller_manager",
+                executable="spawner",
+                output="screen",
+                arguments=[
+                    "--controller-manager-timeout", "120",
+                    "joint_group_position_controller",
+                ],
+                parameters=[{"use_sim_time": use_sim_time}],
+            )
+        ]
+    )
 
     controller_spawner_effort = TimerAction(
         period=30.0,  # Wait 5 seconds after joint_states_controller
@@ -319,8 +335,8 @@ def generate_launch_description():
             gazebo_bridge,
             
             # CHAMP controller nodes
-            quadruped_controller_node,
-            state_estimator_node,
+            #################quadruped_controller_node,
+            #################state_estimator_node,
             
             # EKF nodes for localization
             base_to_footprint_ekf,
@@ -332,7 +348,8 @@ def generate_launch_description():
             
             # Controller spawners that handle the complete lifecycle
             controller_spawner_js,
-            controller_spawner_effort,
+            ###########################controller_spawner_effort,
+            controller_spawner_position,                                    #YENİ
             controller_status_check,
             
             # Visualization (only if rviz flag is set)
